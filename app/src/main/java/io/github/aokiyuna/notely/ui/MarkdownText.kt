@@ -1,4 +1,4 @@
-package dev.aokiyuna.notes.ui
+package io.github.aokiyuna.notely.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -25,8 +25,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import dev.aokiyuna.notes.domain.Markdown
-import dev.aokiyuna.notes.domain.MarkdownBlock
+import io.github.aokiyuna.notely.domain.Markdown
+import io.github.aokiyuna.notely.domain.MarkdownBlock
 
 /** Renders the Markdown subset produced by [Markdown.parse] with inline bold/italic/code. */
 @Composable

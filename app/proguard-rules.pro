@@ -1,1 +1,1 @@
-# Aoki Notes release rules.
+# Notely release rules.

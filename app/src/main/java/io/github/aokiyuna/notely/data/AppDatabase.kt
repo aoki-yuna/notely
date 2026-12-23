@@ -1,4 +1,4 @@
-package dev.aokiyuna.notes.data
+package io.github.aokiyuna.notely.data
 
 import android.content.Context
 import androidx.room.Database
@@ -17,7 +17,7 @@ abstract class AppDatabase : RoomDatabase() {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "aoki-notes.db",
+                    "notely.db",
                 ).build().also { instance = it }
             }
     }

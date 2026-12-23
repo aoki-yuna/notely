@@ -1,20 +1,20 @@
-package dev.aokiyuna.notes.domain
+package io.github.aokiyuna.notely.domain
 
-import dev.aokiyuna.notes.data.Folder
-import dev.aokiyuna.notes.data.Note
+import io.github.aokiyuna.notely.data.Folder
+import io.github.aokiyuna.notely.data.Note
 import org.json.JSONArray
 import org.json.JSONObject
 
 /**
  * Portable JSON backup format, version 1. The same schema is read and written
- * by the aoki-notes-cli companion tool.
+ * by the notely-cli companion tool.
  */
 object ExportImport {
     const val FORMAT_VERSION = 1
 
     fun export(notes: List<Note>, folders: List<Folder>): String {
         val root = JSONObject()
-        root.put("app", "aoki-notes")
+        root.put("app", "notely")
         root.put("version", FORMAT_VERSION)
         root.put("exportedAt", System.currentTimeMillis())
 
@@ -47,7 +47,7 @@ object ExportImport {
 
     fun parse(json: String): ImportResult {
         val root = JSONObject(json)
-        require(root.optString("app") == "aoki-notes") { "Not an Aoki Notes backup" }
+        require(root.optString("app") == "notely") { "Not a Notely backup" }
         val version = root.optInt("version", 0)
         require(version in 1..FORMAT_VERSION) { "Unsupported backup version: $version" }
 

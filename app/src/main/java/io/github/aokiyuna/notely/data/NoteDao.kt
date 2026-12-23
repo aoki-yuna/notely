@@ -1,4 +1,4 @@
-package dev.aokiyuna.notes.data
+package io.github.aokiyuna.notely.data
 
 import androidx.room.Dao
 import androidx.room.Delete

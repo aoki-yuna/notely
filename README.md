@@ -1,4 +1,4 @@
-# Aoki Notes
+# Notely
 
 A fast, offline-first notes app for Android, written in Kotlin with Jetpack Compose and Material 3.
 
@@ -11,7 +11,7 @@ Notes are stored locally in Room, written in Markdown, and organized with folder
 - **Full-text search** across titles, bodies, and tags.
 - **Pin and archive** for keeping important notes on top and old ones out of the way.
 - **Dark mode** with system, light, and dark themes.
-- **JSON export and import** through the system file picker. The backup format is documented below and shared with the [aoki-notes-cli](https://github.com/aoki-yuna/aoki-notes-cli) companion tool.
+- **JSON export and import** through the system file picker. The backup format is documented below and shared with the [notely-cli](https://github.com/aoki-yuna/notely-cli) companion tool.
 - **Offline by design**: the app declares no internet permission.
 
 ## Screenshots
@@ -31,13 +31,13 @@ flowchart TD
     Repo --> Room[(Room database<br/>notes + folders)]
     VM --> Domain[Domain<br/>NoteFilter / Markdown / ExportImport]
     Domain --> JSON[JSON backup v1]
-    JSON -. shared format .-> CLI[aoki-notes-cli<br/>Rust companion]
+    JSON -. shared format .-> CLI[notely-cli<br/>Rust companion]
 ```
 
 ```text
 app/src/main/java/dev/aokiyuna/notes/
 ├── MainActivity.kt          # entry point, export/import launchers
-├── AokiNotesApp.kt          # manual DI container
+├── NotelyApp.kt          # manual DI container
 ├── data/                    # Room entities, DAO, database, repository
 ├── domain/                  # Markdown parser, filtering, JSON backup
 └── ui/                      # Compose screens, ViewModel, theme
@@ -68,7 +68,7 @@ Export produces a single JSON file:
 
 ```json
 {
-  "app": "aoki-notes",
+  "app": "notely",
   "version": 1,
   "exportedAt": 1766534400000,
   "folders": [{ "id": 1, "name": "Travel" }],
@@ -92,7 +92,7 @@ Importing a backup adds its notes to the current library; existing notes are nev
 
 ## 日本語
 
-Aoki Notes は、Kotlin と Jetpack Compose で作られた Android 向けのオフライン・ノートアプリです。Markdown 編集、フォルダとタグ、検索、ピン留め、アーカイブ、ダークモード、JSON バックアップに対応しています。アカウント不要で、データは端末内のみに保存されます。
+Notely は、Kotlin と Jetpack Compose で作られた Android 向けのオフライン・ノートアプリです。Markdown 編集、フォルダとタグ、検索、ピン留め、アーカイブ、ダークモード、JSON バックアップに対応しています。アカウント不要で、データは端末内のみに保存されます。
 
 ## License
 

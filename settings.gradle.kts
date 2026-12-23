@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "AokiNotes"
+rootProject.name = "Notely"
 include(":app")

@@ -1,4 +1,4 @@
-package dev.aokiyuna.notes.ui.theme
+package io.github.aokiyuna.notely.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +32,7 @@ private val DarkColors = darkColorScheme(
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 @Composable
-fun AokiNotesTheme(mode: ThemeMode, content: @Composable () -> Unit) {
+fun NotelyTheme(mode: ThemeMode, content: @Composable () -> Unit) {
     val dark = when (mode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
         ThemeMode.LIGHT -> false

@@ -1,12 +1,12 @@
-package dev.aokiyuna.notes
+package io.github.aokiyuna.notely
 
-import dev.aokiyuna.notes.data.Folder
-import dev.aokiyuna.notes.data.Note
-import dev.aokiyuna.notes.domain.ExportImport
-import dev.aokiyuna.notes.domain.Markdown
-import dev.aokiyuna.notes.domain.MarkdownBlock
-import dev.aokiyuna.notes.domain.NoteFilter
-import dev.aokiyuna.notes.domain.NoteListMode
+import io.github.aokiyuna.notely.data.Folder
+import io.github.aokiyuna.notely.data.Note
+import io.github.aokiyuna.notely.domain.ExportImport
+import io.github.aokiyuna.notely.domain.Markdown
+import io.github.aokiyuna.notely.domain.MarkdownBlock
+import io.github.aokiyuna.notely.domain.NoteFilter
+import io.github.aokiyuna.notely.domain.NoteListMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

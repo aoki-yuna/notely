@@ -1,14 +1,14 @@
-package dev.aokiyuna.notes.ui
+package io.github.aokiyuna.notely.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import dev.aokiyuna.notes.data.Folder
-import dev.aokiyuna.notes.data.Note
-import dev.aokiyuna.notes.data.NoteRepository
-import dev.aokiyuna.notes.domain.ExportImport
-import dev.aokiyuna.notes.domain.NoteFilter
-import dev.aokiyuna.notes.domain.NoteListMode
+import io.github.aokiyuna.notely.data.Folder
+import io.github.aokiyuna.notely.data.Note
+import io.github.aokiyuna.notely.data.NoteRepository
+import io.github.aokiyuna.notely.domain.ExportImport
+import io.github.aokiyuna.notely.domain.NoteFilter
+import io.github.aokiyuna.notely.domain.NoteListMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

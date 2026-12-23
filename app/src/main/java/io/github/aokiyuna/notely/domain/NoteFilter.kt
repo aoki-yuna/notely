@@ -1,6 +1,6 @@
-package dev.aokiyuna.notes.domain
+package io.github.aokiyuna.notely.domain
 
-import dev.aokiyuna.notes.data.Note
+import io.github.aokiyuna.notely.data.Note
 
 enum class NoteListMode { ACTIVE, ARCHIVED }
 

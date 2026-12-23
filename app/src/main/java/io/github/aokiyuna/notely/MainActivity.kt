@@ -1,4 +1,4 @@
-package dev.aokiyuna.notes
+package io.github.aokiyuna.notely
 
 import android.content.Context
 import android.os.Bundle
@@ -16,11 +16,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
-import dev.aokiyuna.notes.ui.EditorScreen
-import dev.aokiyuna.notes.ui.NotesScreen
-import dev.aokiyuna.notes.ui.NotesViewModel
-import dev.aokiyuna.notes.ui.theme.AokiNotesTheme
-import dev.aokiyuna.notes.ui.theme.ThemeMode
+import io.github.aokiyuna.notely.ui.EditorScreen
+import io.github.aokiyuna.notely.ui.NotesScreen
+import io.github.aokiyuna.notely.ui.NotesViewModel
+import io.github.aokiyuna.notely.ui.theme.NotelyTheme
+import io.github.aokiyuna.notely.ui.theme.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val repository = (application as AokiNotesApp).container.repository
+        val repository = (application as NotelyApp).container.repository
         setContent {
             val prefs = remember { getSharedPreferences("settings", Context.MODE_PRIVATE) }
             var themeMode by remember {
@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
                     }.getOrDefault(ThemeMode.SYSTEM),
                 )
             }
-            AokiNotesTheme(themeMode) {
+            NotelyTheme(themeMode) {
                 val viewModel: NotesViewModel = viewModel(
                     factory = NotesViewModel.factory(repository),
                 )
@@ -107,7 +107,7 @@ private fun NotesApp(
             onThemeModeChange = onThemeModeChange,
             onOpenNote = { editingId = it },
             onNewNote = { editingId = 0L },
-            onExport = { exportLauncher.launch("aoki-notes-backup.json") },
+            onExport = { exportLauncher.launch("notely-backup.json") },
             onImport = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
         )
     }

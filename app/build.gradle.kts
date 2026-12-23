@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "dev.aokiyuna.notes"
+    namespace = "io.github.aokiyuna.notely"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "dev.aokiyuna.notes"
+        applicationId = "io.github.aokiyuna.notely"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

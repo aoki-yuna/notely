@@ -1,4 +1,4 @@
-package dev.aokiyuna.notes.ui
+package io.github.aokiyuna.notely.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -65,10 +65,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.aokiyuna.notes.data.Note
-import dev.aokiyuna.notes.domain.Markdown
-import dev.aokiyuna.notes.domain.NoteListMode
-import dev.aokiyuna.notes.ui.theme.ThemeMode
+import io.github.aokiyuna.notely.data.Note
+import io.github.aokiyuna.notely.domain.Markdown
+import io.github.aokiyuna.notely.domain.NoteListMode
+import io.github.aokiyuna.notely.ui.theme.ThemeMode
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -99,7 +99,7 @@ fun NotesScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Aoki Notes", fontWeight = FontWeight.Bold) },
+                title = { Text("Notely", fontWeight = FontWeight.Bold) },
                 actions = {
                     IconButton(onClick = {
                         onThemeModeChange(

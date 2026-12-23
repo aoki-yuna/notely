@@ -1,4 +1,4 @@
-package dev.aokiyuna.notes.domain
+package io.github.aokiyuna.notely.domain
 
 /** A small, dependency-free Markdown subset rendered natively in Compose. */
 sealed interface MarkdownBlock {
