@@ -8,7 +8,9 @@ Notes are stored locally in Room, written in Markdown, and organized with folder
 
 - **Markdown editor** with a native preview: headings, bold, italic, inline code, lists, quotes, code blocks, and dividers, rendered in Compose without a WebView.
 - **Folders and tags** for organization, with filter chips on the home screen.
-- **Full-text search** across titles, bodies, and tags.
+- **Ranked full-text search** across titles, bodies, and tags: prefix matching while you type, `"quoted phrases"`, `-exclusions`, and `tag:` / `title:` field filters, diacritic-insensitive.
+- **Reminders** per note with daily, weekday, weekly, and monthly recurrence, snoozing that never shifts the schedule anchor, and DST-safe local times.
+- **Version history**: every edit snapshots the previous content (bounded, deduplicated), with line-level diffs and undoable restores.
 - **Pin and archive** for keeping important notes on top and old ones out of the way.
 - **Dark mode** with system, light, and dark themes.
 - **JSON export and import** through the system file picker. The backup format is documented below and shared with the [notely-cli](https://github.com/aoki-yuna/notely-cli) companion tool.

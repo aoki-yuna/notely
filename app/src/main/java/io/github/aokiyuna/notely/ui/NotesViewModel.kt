@@ -9,6 +9,10 @@ import io.github.aokiyuna.notely.data.NoteRepository
 import io.github.aokiyuna.notely.domain.ExportImport
 import io.github.aokiyuna.notely.domain.NoteFilter
 import io.github.aokiyuna.notely.domain.NoteListMode
+import io.github.aokiyuna.notely.domain.NoteVersion
+import io.github.aokiyuna.notely.domain.Recurrence
+import io.github.aokiyuna.notely.domain.Reminder
+import io.github.aokiyuna.notely.domain.ReminderScheduler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -27,7 +31,11 @@ data class NotesUiState(
     val selectedTag: String? = null,
     val mode: NoteListMode = NoteListMode.ACTIVE,
     val message: String? = null,
-)
+    val reminders: List<Reminder> = emptyList(),
+) {
+    /** Reminders whose fire time has passed, soonest first. */
+    fun dueReminders(nowMillis: Long): List<Reminder> = ReminderScheduler.due(reminders, nowMillis)
+}
 
 class NotesViewModel(private val repository: NoteRepository) : ViewModel() {
 
@@ -51,9 +59,10 @@ class NotesViewModel(private val repository: NoteRepository) : ViewModel() {
     val uiState: StateFlow<NotesUiState> = combine(
         repository.notes,
         repository.folders,
+        repository.reminders,
         filters,
         message,
-    ) { notes, folders, filters, msg ->
+    ) { notes, folders, reminders, filters, msg ->
         NotesUiState(
             notes = NoteFilter.apply(
                 notes, filters.query, filters.folderId, filters.tag, filters.mode,
@@ -65,6 +74,7 @@ class NotesViewModel(private val repository: NoteRepository) : ViewModel() {
             selectedTag = filters.tag,
             mode = filters.mode,
             message = msg,
+            reminders = reminders,
         )
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), NotesUiState())
@@ -99,6 +109,32 @@ class NotesViewModel(private val repository: NoteRepository) : ViewModel() {
     }
 
     suspend fun loadNote(id: Long): Note? = repository.getNote(id)
+
+    fun setReminder(noteId: Long, triggerAtMillis: Long, recurrence: Recurrence) =
+        viewModelScope.launch {
+            repository.setReminder(Reminder(noteId, triggerAtMillis, recurrence))
+            message.update { "Reminder set" }
+        }
+
+    fun snoozeReminder(noteId: Long, minutes: Int = 10) = viewModelScope.launch {
+        if (repository.snoozeReminder(noteId, minutes, System.currentTimeMillis())) {
+            message.update { "Snoozed for $minutes min" }
+        }
+    }
+
+    fun completeReminder(noteId: Long) = viewModelScope.launch {
+        repository.completeReminder(noteId, System.currentTimeMillis())
+    }
+
+    fun cancelReminder(noteId: Long) = viewModelScope.launch {
+        repository.cancelReminder(noteId)
+    }
+
+    fun historyFor(noteId: Long): List<NoteVersion> = repository.historyFor(noteId)
+
+    fun restoreVersion(version: NoteVersion) = viewModelScope.launch {
+        if (repository.restoreVersion(version)) message.update { "Version restored" }
+    }
 
     suspend fun save(note: Note): Long = repository.save(
         note.copy(tags = NoteFilter.normalizeTags(note.tags)),

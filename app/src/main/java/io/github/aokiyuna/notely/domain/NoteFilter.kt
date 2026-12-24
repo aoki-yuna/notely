@@ -20,18 +20,20 @@ object NoteFilter {
         tag: String?,
         mode: NoteListMode,
     ): List<Note> {
-        val q = query.trim().lowercase()
-        return notes.filter { note ->
+        val scoped = notes.filter { note ->
             note.archived == (mode == NoteListMode.ARCHIVED) &&
                 (folderId == null || note.folderId == folderId) &&
-                (tag == null || tag in note.tagList) &&
-                (q.isEmpty() ||
-                    q in note.title.lowercase() ||
-                    q in note.body.lowercase() ||
-                    note.tagList.any { q in it })
-        }.sortedWith(
-            compareByDescending<Note> { it.pinned }.thenByDescending { it.updatedAt },
-        )
+                (tag == null || tag in note.tagList)
+        }
+        // Blank query keeps the pinned/recency list order; a real query is
+        // ranked by relevance (see NoteSearch for the query syntax).
+        return if (query.isBlank()) {
+            scoped.sortedWith(
+                compareByDescending<Note> { it.pinned }.thenByDescending { it.updatedAt },
+            )
+        } else {
+            NoteSearch.rank(scoped, query).map { it.note }
+        }
     }
 
     fun allTags(notes: List<Note>): List<String> =

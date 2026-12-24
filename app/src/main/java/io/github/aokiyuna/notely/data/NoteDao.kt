@@ -39,4 +39,16 @@ interface NoteDao {
 
     @Query("UPDATE notes SET folderId = NULL WHERE folderId = :folderId")
     suspend fun clearFolder(folderId: Long)
+
+    @Query("SELECT * FROM reminders ORDER BY triggerAtMillis ASC")
+    fun observeReminders(): Flow<List<ReminderEntity>>
+
+    @Query("SELECT * FROM reminders WHERE noteId = :noteId")
+    suspend fun getReminder(noteId: Long): ReminderEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertReminder(reminder: ReminderEntity)
+
+    @Query("DELETE FROM reminders WHERE noteId = :noteId")
+    suspend fun deleteReminder(noteId: Long)
 }

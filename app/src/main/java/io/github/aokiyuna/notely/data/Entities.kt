@@ -26,3 +26,14 @@ data class Note(
     val tagList: List<String>
         get() = tags.split(',').map { it.trim() }.filter { it.isNotEmpty() }
 }
+
+/** Persisted form of domain.Reminder; recurrence stored by enum name. */
+@Entity(tableName = "reminders")
+data class ReminderEntity(
+    @PrimaryKey val noteId: Long,
+    val triggerAtMillis: Long,
+    val recurrence: String,
+    val snoozedUntilMillis: Long? = null,
+    val enabled: Boolean = true,
+    val anchorDayOfMonth: Int? = null,
+)
